@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alambinamin.github.io/sitemap.xml

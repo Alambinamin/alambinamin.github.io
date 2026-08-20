@@ -1,0 +1,105 @@
+
+============================================================
+Page 1
+============================================================
+Md. Nurul Alam 
+nurulalamreaz@gmail.com 
+01881282720 
+ Chittagong, Bangladesh 
+Leetcode 
+Kaggle 
+LinkedIn 
+Codeforces 
+Github 
+PROFESSIONAL  SUMMARY 
+Computer Science and Engineering Graduate with a strong focus on Computer Security, Network Defense, and 
+Python-based automation. Experienced in developing Network Intrusion Detection Systems (NIDS) and building 
+modern web applications using Next.js and Supabase. Skilled in penetration testing, network traffic analysis. 
+Familiar with large language models, including prompt engineering, tool calling, and LLM-assisted workflows. 
+EDUCATION 
+International Islamic University Chittagong 
+B.Sc in Computer Science and Engineering
+02/2026 | Chittagong, Bangladesh 
+Relevant Coursework: Algorithms & Data Structures, Databases, Web Development, Software Engineering,
+Computer Security, Machine Learning, Object Oriented Programming
+SKILLS 
+Languages: Python, JavaScript, SQL, C++, HTML5/CSS3. 
+Mobile App Development: Flutter, Dart, Android Studio 
+Web & Backend: Django, Flask, FastAPI, Microservice Architecture, Authentication & Authorization, Server-Side 
+Rendering, Next.js, Supabase, React, Tailwind CSS. 
+Tools & Practices: Git, Linux, VirtualBox, OOP, Design Patterns 
+Security & Networking: Penetration Testing, Metasploit, Nmap, Wi-Fi Deauthentication Attacks, Hash 
+Cracking, Network Traffic Analysis, Kali, Nmap 
+PROJECTS 
+NIDS: Network Intrusion Detection System 
+Tech Stack: Python, Scapy, Machine Learning, DNS Protocol 
+12/2025 – 01/2026 
+Developed a real-time network sniffer and intrusion detection system from scratch using Python. 
+Engineered the environment to train models for identifying malicious traffic patterns within a network. 
+Implemented a live dashboard to monitor and log network activity on Ubuntu. 
+Library Management System–Full-Stack Web App 
+Tech Stack: PHP, MySQL, HTML, CSS, JavaScript 
+11/2024 – 12/2024 
+Developed a full-stack library management system with role-based access control for admins and users. 
+Designed relational database schemas to manage books, members, borrowing, and returns. 
+Implemented filtered search and sorting to efficiently browse large datasets by category, author, and availability. 
+Tool-Driven AI Agents with Google Gemini 
+Tech Stack: Python, Google Gemini API, Agent Development Kit 
+Built tool-driven AI agents using Google ADK with function calling and agent delegation. 
+Implemented a currency conversion system with validation and code-executed calculations. 
+11/2025 – 12/2025 
+Built modular agents that integrate external APIs through dynamic function calling and structured prompting. 
+Live Portfolio & System Monitor 
+Tech Stack: Next.js, Supabase, Ubuntu, Bash 
+Built a personal portfolio website featuring a real-time system status display. 
+Integrated Supabase to fetch and display live hardware metrics from a local Ubuntu machine. 
+01/2026 – 01/2026 
+Engineered a responsive, multi-layer architecture using Next.js to ensure a seamless and optimized 
+User experience across all device type 
+
+============================================================
+Page 2
+============================================================
+Spam Email Detection using Deep Learning & NLP 
+Python, TensorFlow, Pandas, and Scikit-learn 
+10/2024 – 11/2024 
+Built a deep learning model to classify emails as spam and non-spam using NLP-based text preprocessing. 
+Trained and evaluated the model using precision, recall, and F1-score for balanced performance assessment. 
+Achieved 99.3% classification accuracy on the test dataset. 
+ 
+COMPETITIVE PROGRAMMING & ACHIEVEMENTS 
+Achieved Newbie rank on Codeforces with a max rating of 797. 
+Awarded 3rd prize in Intra University Junior Programming Contest in June,2022. 
+Awarded 3rd prize in Intra University Rating-Based Programming Contest in December, 2024. 
+Solved over 1000 problems on online judges (Codeforces, Leetcode, Atcoder etc). 
+ 
+ 
+ORGANIZATIONS & LEADERSHIP 
+IIUC Competitive Programming Society 
+Bootcamp Coordinator 
+ 
+ 
+02/2025 – 08/2025 
+Coordinated a 6-month bootcamp, managing instructor logistics and organizing programming contests. 
+Ensured seamless course execution and digital resource management for society members. 
+Service for Humanity 
+Founding Member 
+Co-founded a volunteer organization dedicated to community service and social welfare. 
+12/2019 – Present 
+Lead digital initiatives and coordinate volunteer efforts to streamline organizational outreach. 
+CERTIFICATIONS 
+Flutter Android App Development Certification 
+Conducted by CUET under EDGE of Bangladesh Computer Council 
+01/08/2024 – 31/12/2024 
+Learned to build cross-platform mobile apps using Flutter and Dart, including UI design and state management. 
+Gained hands-on experience in integrating APIs and implementing app functionality. 
+Computer Office Application, Graphics Design 
+Dagonbhuiyan Science & Engineering Institute (DSEI) 
+05/03/2018 – 5/6/2018 
+Completed a 2.5-month intensive course affiliated with the Bangladesh Technical Education Board. 
+Gained foundational skills in Computer Office Applications, Graphics Design, Freelancing/Outsourcing, and YouTube 
+Marketing 
+LANGUAGES 
+English: Fluent 
+Bangla: Native 
+Urdu/Hindi: Conversational 
