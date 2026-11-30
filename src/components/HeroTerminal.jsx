@@ -25,12 +25,12 @@ export default function HeroTerminal() {
     <section className="relative pt-12 pb-14 sm:pt-16 sm:pb-16">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 h-80 w-[680px] -translate-x-1/2 rounded-full blur-3xl"
+        className="pointer-events-none absolute -top-24 left-1/2 h-80 w-[min(680px,100vw)] -translate-x-1/2 rounded-full blur-3xl"
         style={{ background: 'radial-gradient(circle, var(--accent-soft) 0%, transparent 70%)' }}
       />
 
       <div className="relative grid items-start gap-10 lg:grid-cols-[1.06fr_0.94fr] lg:gap-12">
-        <div className="card-enter">
+        <div className="card-enter min-w-0">
           <div
             className="font-mono-ui mb-5 inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 text-xs"
             style={{
@@ -95,7 +95,7 @@ export default function HeroTerminal() {
           </div>
         </div>
 
-        <div className="surface-card card-enter overflow-hidden rounded-2xl" style={{ animationDelay: '100ms' }}>
+        <div className="surface-card card-enter min-w-0 overflow-hidden rounded-2xl" style={{ animationDelay: '100ms' }}>
           <div
             className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5"
             style={{

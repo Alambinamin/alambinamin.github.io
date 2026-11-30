@@ -108,7 +108,7 @@ export default function HomePage() {
               </span>
             </div>
 
-            <div className="space-y-3.5 text-[15px] leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+            <div className="space-y-3.5 min-w-0 text-[15px] leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
               <span className="font-mono-ui text-xs uppercase tracking-wider" style={{ color: 'var(--amber)' }}>
                 Profile &amp; Current Role
               </span>
@@ -117,7 +117,7 @@ export default function HomePage() {
               ))}
             </div>
 
-            <div className="surface-card rounded-2xl p-5">
+            <div className="surface-card min-w-0 rounded-2xl p-5">
               {PROFILE.facts.map((fact, idx) => (
                 <div
                   key={fact.label}
@@ -130,7 +130,7 @@ export default function HomePage() {
                     {fact.label}
                   </span>
                   <span
-                    className="text-right text-[13px] font-medium"
+                    className="min-w-0 break-words text-right text-[13px] font-medium"
                     style={{ color: fact.accent ? 'var(--accent)' : 'var(--ink)' }}
                   >
                     {fact.value}
