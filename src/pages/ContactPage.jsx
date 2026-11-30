@@ -8,16 +8,16 @@ export default function ContactPage() {
   const [senderEmail, setSenderEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
-  const [copied, setCopied] = useState(false);
+  const [copiedKey, setCopiedKey] = useState(null);
   const [feedback, setFeedback] = useState('');
 
-  const handleCopyEmail = async () => {
+  const handleCopy = async (key, value) => {
     try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
+      await navigator.clipboard.writeText(value);
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey(null), 2200);
     } catch {
-      setFeedback(`Email: ${PROFILE.email}`);
+      setFeedback(`Value: ${value}`);
     }
   };
 
@@ -64,24 +64,53 @@ export default function ContactPage() {
             <div className="surface-card rounded-2xl p-6">
               <div className="font-display text-lg font-semibold">Direct Channels</div>
               <div className="font-mono-ui mt-4 space-y-3 text-sm" style={{ color: 'var(--ink-secondary)' }}>
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <a href={`mailto:${PROFILE.email}`} className="hover:underline" style={{ color: 'var(--accent)' }}>
-                    {PROFILE.email}
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    aria-label="Copy email address"
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-md border px-2 py-0.5 text-[11px]"
-                    style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--surface-inset)' }}
-                  >
-                    {copied ? <Check size={12} style={{ color: 'var(--accent)' }} /> : <Copy size={12} />}
-                    {copied ? 'Copied' : 'Copy'}
-                  </button>
-                </div>
                 <div>
-                  <a href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}>{PROFILE.phone}</a>
+                  <div className="mb-1 text-[10px] uppercase tracking-wider" style={{ color: 'var(--amber)' }}>
+                    Corporate · Data Edge Limited
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <a href={`mailto:${PROFILE.corporateEmail}`} className="hover:underline" style={{ color: 'var(--accent)' }}>
+                      {PROFILE.corporateEmail}
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy('corp', PROFILE.corporateEmail)}
+                      aria-label="Copy corporate email address"
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-md border px-2 py-0.5 text-[11px]"
+                      style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--surface-inset)' }}
+                    >
+                      {copiedKey === 'corp' ? <Check size={12} style={{ color: 'var(--accent)' }} /> : <Copy size={12} />}
+                      {copiedKey === 'corp' ? 'Copied' : 'Copy'}
+                    </button>
+                  </div>
+                  <div className="mt-1">
+                    <a href={`tel:${PROFILE.phone}`} className="hover:underline">
+                      {PROFILE.phone}
+                    </a>
+                  </div>
                 </div>
+
+                <div className="border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <div className="mb-1 text-[10px] uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
+                    Personal Email
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <a href={`mailto:${PROFILE.email}`} className="hover:underline" style={{ color: 'var(--accent)' }}>
+                      {PROFILE.email}
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy('personal', PROFILE.email)}
+                      aria-label="Copy personal email address"
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-md border px-2 py-0.5 text-[11px]"
+                      style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--surface-inset)' }}
+                    >
+                      {copiedKey === 'personal' ? <Check size={12} style={{ color: 'var(--accent)' }} /> : <Copy size={12} />}
+                      {copiedKey === 'personal' ? 'Copied' : 'Copy'}
+                    </button>
+                  </div>
+                </div>
+
                 <div style={{ color: 'var(--ink-muted)' }}>{PROFILE.location}</div>
               </div>
 

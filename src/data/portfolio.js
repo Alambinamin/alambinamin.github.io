@@ -6,7 +6,8 @@ export const PROFILE = {
   location: 'Dhaka, Bangladesh',
   hometown: 'Chittagong, Bangladesh',
   email: 'nurulalamreaz@gmail.com',
-  phone: '+880 1881-282720',
+  corporateEmail: 'nurul.alam@data-edge.com',
+  phone: '+8801833320805',
   cvUrl: '/assets/Reaz_CV.pdf',
   avatarUrl: '/assets/profile.jpg',
   roles: [
@@ -60,6 +61,7 @@ export const PROFILE = {
     { label: 'EMPLOYER', value: 'Data Edge Limited, Dhaka' },
     { label: 'OFFICES', value: 'Baridhara Corp · Motijheel' },
     { label: 'GRADUATION', value: 'B.Sc. CSE, IIUC — Aug 2026' },
+    { label: 'CORP EMAIL', value: 'nurul.alam@data-edge.com' },
     { label: 'EMAIL', value: 'nurulalamreaz@gmail.com' },
     { label: 'STATUS', value: 'Active · Data Center & Software', accent: true },
   ],
