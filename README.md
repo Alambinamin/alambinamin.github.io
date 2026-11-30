@@ -1,17 +1,39 @@
-# Modern Responsive Portfolio 
+# Md. Nurul Alam — Portfolio
 
-Welcome to the repository for my personal portfolio website! This project is a sleek, single-page application (SPA) designed to showcase my technical background, core skills, and featured engineering projects.
+Personal multi-page portfolio built with **React 19**, **Vite**, **Tailwind CSS v4**, **React Router**, and **Lucide Icons**.
 
- **Live Demo:** [https://alambinamin.github.io](https://alambinamin.github.io)
+**Live Site:** [https://alambinamin.github.io](https://alambinamin.github.io)
 
----
+## Local Development
 
-## 🛠️ Tech Stack & Features
-* **Frontend:** Semantic HTML5, CSS3, and modern typography.
-* **Layout:** Built with full mobile-first responsiveness to ensure a seamless experience across desktop, tablet, and phone screens.
-* **Hosting:** Automatically built and securely deployed using **GitHub Pages**.
+```bash
+npm install
+npm run dev
+```
 
-## 📁 Project Structure
+Build and preview the production bundle locally:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Project Structure
+
 ```text
-├── index.html   # Main homepage containing all content, layout, and embedded styles
-└── README.md    # Repository documentation (you are here)
+├── public/                       # Optimized images, .nojekyll, manifest, robots, sitemap, CV PDF
+├── src/
+│   ├── components/               # Floating navbar, command palette, reveal & card UI
+│   ├── data/portfolio.js         # Career, education, skills & 9 case studies
+│   ├── pages/                    # Overview, Experience, Projects, Case Study, Skills, Contact
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── package.json
+└── vite.config.js                # Generates dist/404.html fallback for SPA routes
+```
+
+## Deployment
+
+Source code lives on `main`; the production `dist/` build is published to the `gh-pages` branch for GitHub Pages hosting.
