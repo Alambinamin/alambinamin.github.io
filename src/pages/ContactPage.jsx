@@ -1,15 +1,19 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Check, Copy, Download, ExternalLink, FileText, Send } from 'lucide-react';
 import Reveal from '../components/Reveal';
-import { EDUCATION, EXPERIENCE, LEADERSHIP_AND_CERTS, PROFILE, PROJECTS } from '../data/portfolio';
+import { EDUCATION, EXPERIENCE, LEADERSHIP_AND_CERTS, PROFILE, PROJECTS, SKILL_DOMAINS } from '../data/portfolio';
 
 export default function ContactPage() {
+  const [recipientType, setRecipientType] = useState('corporate');
   const [name, setName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [copiedKey, setCopiedKey] = useState(null);
   const [feedback, setFeedback] = useState('');
+
+  const targetEmail = recipientType === 'corporate' ? PROFILE.corporateEmail : PROFILE.email;
 
   const handleCopy = async (key, value) => {
     try {
@@ -27,8 +31,8 @@ export default function ContactPage() {
     const body = encodeURIComponent(
       `Name: ${name.trim()}\nEmail: ${senderEmail.trim()}\n\n${message.trim()}`
     );
-    window.location.href = `mailto:${PROFILE.email}?subject=${subj}&body=${body}`;
-    setFeedback('Opening your email client with your message pre-filled.');
+    window.location.href = `mailto:${targetEmail}?subject=${subj}&body=${body}`;
+    setFeedback(`Opening email client addressed to ${targetEmail}.`);
   };
 
   return (
@@ -50,15 +54,14 @@ export default function ContactPage() {
           <a
             href={PROFILE.cvUrl}
             download="Md_Nurul_Alam_CV.pdf"
-            className="font-mono-ui inline-flex items-center gap-2 rounded-xl px-5 py-3 text-xs font-medium"
-            style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
+            className="btn-primary font-mono-ui inline-flex items-center gap-2 rounded-xl px-5 py-3 text-xs font-medium"
           >
             <Download size={15} /> Download Updated CV (PDF)
           </a>
         </div>
       </Reveal>
 
-      <div className="grid gap-8 lg:grid-cols-[0.92fr_1.08fr]">
+      <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="space-y-6">
           <Reveal delay={60}>
             <div className="surface-card rounded-2xl p-6">
@@ -76,8 +79,7 @@ export default function ContactPage() {
                       type="button"
                       onClick={() => handleCopy('corp', PROFILE.corporateEmail)}
                       aria-label="Copy corporate email address"
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-md border px-2 py-0.5 text-[11px]"
-                      style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--surface-inset)' }}
+                      className="btn-surface inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-0.5 text-[11px]"
                     >
                       {copiedKey === 'corp' ? <Check size={12} style={{ color: 'var(--accent)' }} /> : <Copy size={12} />}
                       {copiedKey === 'corp' ? 'Copied' : 'Copy'}
@@ -102,8 +104,7 @@ export default function ContactPage() {
                       type="button"
                       onClick={() => handleCopy('personal', PROFILE.email)}
                       aria-label="Copy personal email address"
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-md border px-2 py-0.5 text-[11px]"
-                      style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--surface-inset)' }}
+                      className="btn-surface inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-0.5 text-[11px]"
                     >
                       {copiedKey === 'personal' ? <Check size={12} style={{ color: 'var(--accent)' }} /> : <Copy size={12} />}
                       {copiedKey === 'personal' ? 'Copied' : 'Copy'}
@@ -121,12 +122,7 @@ export default function ContactPage() {
                     href={soc.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono-ui inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs"
-                    style={{
-                      borderColor: 'var(--border-subtle)',
-                      backgroundColor: 'var(--surface-inset)',
-                      color: 'var(--ink-secondary)',
-                    }}
+                    className="btn-surface font-mono-ui inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs"
                   >
                     {soc.label} <ExternalLink size={11} />
                   </a>
@@ -137,7 +133,37 @@ export default function ContactPage() {
 
           <Reveal delay={110}>
             <form onSubmit={handleSubmit} className="surface-card grid gap-4 rounded-2xl p-6">
-              <div className="font-display text-lg font-semibold">Compose Message</div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="font-display text-lg font-semibold">Compose Message</div>
+                <div className="flex gap-1.5" role="group" aria-label="Select recipient inbox">
+                  {[
+                    { id: 'corporate', label: 'Corporate' },
+                    { id: 'personal', label: 'Personal' },
+                  ].map((opt) => {
+                    const active = recipientType === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setRecipientType(opt.id)}
+                        aria-pressed={active}
+                        className="font-mono-ui cursor-pointer rounded-lg border px-2.5 py-1 text-[11px] transition-colors"
+                        style={{
+                          borderColor: active ? 'var(--accent)' : 'var(--border-subtle)',
+                          backgroundColor: active ? 'var(--accent-soft)' : 'var(--surface-inset)',
+                          color: active ? 'var(--accent)' : 'var(--ink-muted)',
+                        }}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="font-mono-ui text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                To: <span style={{ color: 'var(--accent)' }}>{targetEmail}</span>
+              </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="flex flex-col gap-1.5">
@@ -219,8 +245,7 @@ export default function ContactPage() {
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="submit"
-                  className="font-mono-ui inline-flex cursor-pointer items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-medium"
-                  style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
+                  className="btn-primary font-mono-ui inline-flex cursor-pointer items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-medium"
                 >
                   <Send size={13} /> Compose email
                 </button>
@@ -234,19 +259,21 @@ export default function ContactPage() {
           </Reveal>
         </div>
 
-        <Reveal delay={90}>
-          <section className="surface-card rounded-2xl p-6 sm:p-7">
+        <section className="surface-card rounded-2xl p-6 sm:p-7">
+          <Reveal>
             <div className="flex items-center justify-between gap-2 border-b pb-4" style={{ borderColor: 'var(--border-subtle)' }}>
               <div className="flex items-center gap-2">
                 <FileText size={18} style={{ color: 'var(--amber)' }} />
                 <h2 className="font-display text-lg font-semibold">Interactive Resume Sheet</h2>
               </div>
               <span className="font-mono-ui text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                Updated Nov 2026
+                Updated Dec 2026
               </span>
             </div>
+          </Reveal>
 
-            <div className="mt-5 space-y-5 text-sm">
+          <div className="mt-5 space-y-5 text-sm">
+            <Reveal delay={50}>
               <div>
                 <div className="font-mono-ui mb-2 text-[11px] uppercase tracking-wider" style={{ color: 'var(--amber)' }}>
                   Experience
@@ -272,7 +299,9 @@ export default function ContactPage() {
                   ))}
                 </div>
               </div>
+            </Reveal>
 
+            <Reveal delay={70}>
               <div>
                 <div className="font-mono-ui mb-2 text-[11px] uppercase tracking-wider" style={{ color: 'var(--amber)' }}>
                   Education
@@ -285,23 +314,49 @@ export default function ContactPage() {
                   <span className="font-mono-ui text-xs" style={{ color: 'var(--accent)' }}>{EDUCATION.period}</span>
                 </div>
               </div>
+            </Reveal>
 
+            <Reveal delay={90}>
               <div>
                 <div className="font-mono-ui mb-2 text-[11px] uppercase tracking-wider" style={{ color: 'var(--amber)' }}>
-                  Selected Engineering Projects ({PROJECTS.length})
+                  Core Technical Stack
                 </div>
-                <div className="grid gap-2 sm:grid-cols-2">
-                  {PROJECTS.slice(0, 6).map((p) => (
-                    <div key={p.slug} className="surface-inset rounded-lg px-3 py-2">
-                      <div className="text-xs font-semibold" style={{ color: 'var(--ink)' }}>{p.shortTitle}</div>
-                      <div className="font-mono-ui text-[10px]" style={{ color: 'var(--ink-muted)' }}>
-                        {p.tags.slice(0, 3).join(' · ')}
-                      </div>
+                <div className="surface-inset space-y-2 rounded-xl p-3.5 text-xs">
+                  {SKILL_DOMAINS.map((dom) => (
+                    <div key={dom.id}>
+                      <span className="font-semibold" style={{ color: 'var(--ink)' }}>{dom.name}: </span>
+                      <span style={{ color: 'var(--ink-secondary)' }}>
+                        {dom.items.map((i) => i.name).join(' · ')}
+                      </span>
                     </div>
                   ))}
                 </div>
               </div>
+            </Reveal>
 
+            <Reveal delay={110}>
+              <div>
+                <div className="font-mono-ui mb-2 text-[11px] uppercase tracking-wider" style={{ color: 'var(--amber)' }}>
+                  Engineered Systems ({PROJECTS.length})
+                </div>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {PROJECTS.map((p) => (
+                    <Link
+                      key={p.slug}
+                      to={`/projects/${p.slug}`}
+                      className="surface-inset rounded-lg px-3 py-2 transition-colors hover:border-teal-400/40"
+                    >
+                      <div className="text-xs font-semibold" style={{ color: 'var(--ink)' }}>{p.shortTitle}</div>
+                      <div className="font-mono-ui text-[10px]" style={{ color: 'var(--ink-muted)' }}>
+                        {p.tags.slice(0, 3).join(' · ')}
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={130}>
               <div>
                 <div className="font-mono-ui mb-2 text-[11px] uppercase tracking-wider" style={{ color: 'var(--amber)' }}>
                   Certifications &amp; Leadership
@@ -314,9 +369,9 @@ export default function ContactPage() {
                   ))}
                 </ul>
               </div>
-            </div>
-          </section>
-        </Reveal>
+            </Reveal>
+          </div>
+        </section>
       </div>
     </div>
   );

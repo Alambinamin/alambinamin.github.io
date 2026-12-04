@@ -159,10 +159,14 @@ export default function HomePage() {
           </div>
         </Reveal>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {flagshipProjects.map((project, idx) => (
-            <Reveal key={project.slug} delay={idx * 80}>
-              <ProjectCard project={project} />
+            <Reveal
+              key={project.slug}
+              delay={idx * 80}
+              className={idx === 0 ? 'md:col-span-2' : ''}
+            >
+              <ProjectCard project={project} featuredWide={idx === 0} />
             </Reveal>
           ))}
         </div>
@@ -187,15 +191,13 @@ export default function HomePage() {
           <div className="flex shrink-0 flex-wrap gap-3">
             <Link
               to="/experience"
-              className="font-mono-ui inline-flex items-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-medium"
-              style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--surface-elevated)', color: 'var(--ink)' }}
+              className="btn-surface font-mono-ui inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-medium"
             >
               Career Dossier <ArrowRight size={13} />
             </Link>
             <Link
               to="/contact"
-              className="font-mono-ui inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-medium"
-              style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
+              className="btn-primary font-mono-ui inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-medium"
             >
               View Resume &amp; Contact
             </Link>

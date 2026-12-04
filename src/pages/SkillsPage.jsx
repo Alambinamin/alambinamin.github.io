@@ -64,8 +64,8 @@ export default function SkillsPage() {
 
       <div className="grid gap-6 md:grid-cols-2">
         {domains.map((domain, idx) => (
-          <Reveal key={domain.id} delay={idx * 70}>
-            <section className="surface-card flex h-full flex-col rounded-2xl p-6">
+          <Reveal key={`${activeDomain}-${domain.id}`} delay={(idx % 2) * 80}>
+            <section className="surface-card flex h-full flex-col rounded-2xl p-6 transition-transform duration-200 hover:-translate-y-0.5">
               <h2 className="font-display text-xl font-semibold">{domain.name}</h2>
               <p className="mt-1 text-sm" style={{ color: 'var(--ink-muted)' }}>
                 {domain.tagline}

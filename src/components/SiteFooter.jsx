@@ -14,11 +14,11 @@ export default function SiteFooter() {
         </div>
 
         <nav aria-label="Footer" className="font-mono-ui flex flex-wrap gap-4 text-xs" style={{ color: 'var(--ink-secondary)' }}>
-          <Link to="/" className="hover:underline">Overview</Link>
-          <Link to="/experience" className="hover:underline">Experience</Link>
-          <Link to="/projects" className="hover:underline">Projects</Link>
-          <Link to="/skills" className="hover:underline">Skills</Link>
-          <Link to="/contact" className="hover:underline">Contact</Link>
+          <Link to="/" className="transition-colors hover:underline">Overview</Link>
+          <Link to="/experience" className="transition-colors hover:underline">Experience</Link>
+          <Link to="/projects" className="transition-colors hover:underline">Projects</Link>
+          <Link to="/skills" className="transition-colors hover:underline">Skills</Link>
+          <Link to="/contact" className="transition-colors hover:underline">Contact</Link>
         </nav>
 
         <div className="flex flex-wrap gap-2">
@@ -28,8 +28,7 @@ export default function SiteFooter() {
               href={soc.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono-ui inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-[11px]"
-              style={{ borderColor: 'var(--border-subtle)', color: 'var(--ink-secondary)', backgroundColor: 'var(--surface)' }}
+              className="btn-surface font-mono-ui inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px]"
             >
               {soc.label} <ExternalLink size={10} />
             </a>

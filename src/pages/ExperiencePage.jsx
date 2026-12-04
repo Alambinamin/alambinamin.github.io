@@ -23,7 +23,7 @@ export default function ExperiencePage() {
         {EXPERIENCE.map((job, idx) => (
           <Reveal key={job.company} delay={idx * 90}>
             <article
-              className="surface-card rounded-2xl p-6 sm:p-8"
+              className="surface-card rounded-2xl p-6 transition-transform duration-200 hover:-translate-y-0.5 sm:p-8"
               style={{ borderColor: job.current ? 'var(--border-strong)' : 'var(--border-subtle)' }}
             >
               <div className="flex flex-wrap items-start justify-between gap-4 border-b pb-6" style={{ borderColor: 'var(--border-subtle)' }}>
@@ -71,7 +71,7 @@ export default function ExperiencePage() {
 
               <div className="mt-6 grid gap-4 md:grid-cols-3">
                 {job.pillars.map((pillar) => (
-                  <div key={pillar.title} className="surface-inset rounded-xl p-4">
+                  <div key={pillar.title} className="surface-inset h-full rounded-xl p-4">
                     <h3 className="font-display text-sm font-semibold" style={{ color: 'var(--ink)' }}>
                       {pillar.title}
                     </h3>
@@ -150,7 +150,7 @@ export default function ExperiencePage() {
         <div className="grid gap-5 md:grid-cols-2">
           {LEADERSHIP_AND_CERTS.map((item, idx) => (
             <Reveal key={item.org} delay={idx * 70}>
-              <article className="surface-card flex h-full flex-col gap-2.5 rounded-2xl p-6">
+              <article className="surface-card flex h-full flex-col gap-2.5 rounded-2xl p-6 transition-transform duration-200 hover:-translate-y-1">
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className="font-mono-ui inline-flex items-center gap-1.5 rounded px-2.5 py-0.5 text-[11px]"

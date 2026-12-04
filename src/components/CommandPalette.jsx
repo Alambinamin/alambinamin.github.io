@@ -13,24 +13,12 @@ const PAGE_ENTRIES = [
 
 export default function CommandPalette({ open, onClose }) {
   const [query, setQuery] = useState('');
+  const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef(null);
+  const listRef = useRef(null);
+  const prevFocusRef = useRef(null);
+  const didNavigateRef = useRef(false);
   const navigate = useNavigate();
-
-  useEffect(() => {
-    if (open) {
-      setQuery('');
-      setTimeout(() => inputRef.current?.focus(), 10);
-    }
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
 
   const items = useMemo(() => {
     const projectEntries = PROJECTS.map((p) => ({
@@ -47,21 +35,72 @@ export default function CommandPalette({ open, onClose }) {
     );
   }, [query]);
 
-  if (!open) return null;
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [query, open]);
+
+  useEffect(() => {
+    if (!open) return;
+    didNavigateRef.current = false;
+    prevFocusRef.current = document.activeElement;
+    setQuery('');
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const focusTimer = setTimeout(() => inputRef.current?.focus(), 10);
+
+    return () => {
+      clearTimeout(focusTimer);
+      document.body.style.overflow = prevOverflow;
+      const prevEl = prevFocusRef.current;
+      if (!didNavigateRef.current && prevEl && typeof prevEl.focus === 'function') {
+        setTimeout(() => prevEl.focus(), 0);
+      }
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open || !listRef.current) return;
+    const activeEl = listRef.current.querySelector('[data-active="true"]');
+    activeEl?.scrollIntoView({ block: 'nearest' });
+  }, [activeIndex, open]);
 
   const go = (path) => {
+    didNavigateRef.current = true;
     onClose();
     navigate(path);
   };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      onClose();
+      return;
+    }
+    if (items.length === 0) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev + 1) % items.length);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev - 1 + items.length) % items.length);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      const target = items[activeIndex];
+      if (target) go(target.path);
+    }
+  };
+
+  if (!open) return null;
 
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Quick Jump Command Palette"
-      className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-24 backdrop-blur-sm"
+      className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-20 backdrop-blur-sm sm:pt-24"
       style={{ backgroundColor: 'rgba(4, 6, 10, 0.72)' }}
       onClick={onClose}
+      onKeyDown={handleKeyDown}
     >
       <div
         className="surface-card w-full max-w-xl overflow-hidden rounded-2xl"
@@ -78,7 +117,8 @@ export default function CommandPalette({ open, onClose }) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to page or project (e.g. Mipro ERP, NIDS, Experience)..."
+            placeholder="Jump to page or project (↑↓ to select, Enter to open)..."
+            aria-activedescendant={items[activeIndex] ? `cmd-item-${activeIndex}` : undefined}
             className="w-full bg-transparent text-sm outline-none"
             style={{ color: 'var(--ink)' }}
           />
@@ -86,43 +126,58 @@ export default function CommandPalette({ open, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close quick jump"
-            className="cursor-pointer rounded p-1"
-            style={{ color: 'var(--ink-muted)' }}
+            className="btn-surface flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg"
           >
-            <X size={16} />
+            <X size={14} />
           </button>
         </div>
 
-        <div className="max-h-80 overflow-y-auto p-2">
+        <div ref={listRef} role="listbox" className="max-h-80 overflow-y-auto p-2">
           {items.length === 0 ? (
             <div className="font-mono-ui py-8 text-center text-xs" style={{ color: 'var(--ink-muted)' }}>
               No matching routes or projects.
             </div>
           ) : (
-            items.map((item) => (
-              <button
-                key={item.path}
-                type="button"
-                onClick={() => go(item.path)}
-                className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-colors hover:bg-white/5"
-              >
-                <div className="flex items-center gap-3">
-                  <span style={{ color: item.group === 'Pages' ? 'var(--amber)' : 'var(--accent)' }}>
-                    {item.group === 'Pages' ? <Compass size={15} /> : <FolderGit2 size={15} />}
-                  </span>
-                  <div>
-                    <div className="text-sm font-medium" style={{ color: 'var(--ink)' }}>
-                      {item.label}
-                    </div>
-                    <div className="font-mono-ui text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                      {item.meta}
+            items.map((item, idx) => {
+              const active = idx === activeIndex;
+              return (
+                <button
+                  key={item.path}
+                  id={`cmd-item-${idx}`}
+                  role="option"
+                  aria-selected={active}
+                  data-active={active}
+                  type="button"
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  onClick={() => go(item.path)}
+                  className="palette-row flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left"
+                >
+                  <div className="flex items-center gap-3">
+                    <span style={{ color: item.group === 'Pages' ? 'var(--amber)' : 'var(--accent)' }}>
+                      {item.group === 'Pages' ? <Compass size={15} /> : <FolderGit2 size={15} />}
+                    </span>
+                    <div>
+                      <div className="text-sm font-medium" style={{ color: active ? 'var(--accent)' : 'var(--ink)' }}>
+                        {item.label}
+                      </div>
+                      <div className="font-mono-ui text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                        {item.meta}
+                      </div>
                     </div>
                   </div>
-                </div>
-                <ArrowRight size={14} style={{ color: 'var(--ink-muted)' }} />
-              </button>
-            ))
+                  <ArrowRight size={14} style={{ color: active ? 'var(--accent)' : 'var(--ink-muted)' }} />
+                </button>
+              );
+            })
           )}
+        </div>
+
+        <div
+          className="font-mono-ui flex items-center justify-between border-t px-4 py-2 text-[11px]"
+          style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--surface-inset)', color: 'var(--ink-muted)' }}
+        >
+          <span>↑↓ Navigate · Enter Open · Esc Close</span>
+          <span>{items.length} results</span>
         </div>
       </div>
     </div>

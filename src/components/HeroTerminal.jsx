@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Download, Mail, Terminal } from 'lucide-react';
 import { PROFILE, TERMINAL_VIEWS } from '../data/portfolio';
 
@@ -8,6 +8,9 @@ const TAB_KEYS = ['whoami', 'hpe-ops', 'security-lab', 'stack'];
 export default function HeroTerminal() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [activeTab, setActiveTab] = useState('whoami');
+  const [cmdInput, setCmdInput] = useState('');
+  const [cmdReply, setCmdReply] = useState(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -20,6 +23,46 @@ export default function HeroTerminal() {
   }, []);
 
   const currentView = TERMINAL_VIEWS[activeTab];
+
+  const handleTerminalSubmit = (e) => {
+    e.preventDefault();
+    const raw = cmdInput.trim().toLowerCase();
+    setCmdInput('');
+    if (!raw) return;
+
+    if (raw === 'clear') {
+      setCmdReply(null);
+      return;
+    }
+    if (TAB_KEYS.includes(raw)) {
+      setActiveTab(raw);
+      setCmdReply(`Switched view -> ${raw}`);
+      return;
+    }
+    const routeMap = {
+      experience: '/experience',
+      projects: '/projects',
+      skills: '/skills',
+      contact: '/contact',
+      mipro: '/projects/mipro-erp',
+      nids: '/projects/nids',
+      sfh: '/projects/service-for-humanity',
+    };
+    if (routeMap[raw]) {
+      navigate(routeMap[raw]);
+      return;
+    }
+    if (raw === 'cv') {
+      window.open(PROFILE.cvUrl, '_blank', 'noopener,noreferrer');
+      setCmdReply('Opened Reaz_CV.pdf');
+      return;
+    }
+    if (raw === 'help') {
+      setCmdReply('Commands: whoami, hpe-ops, stack, projects, mipro, nids, experience, skills, contact, cv, clear');
+      return;
+    }
+    setCmdReply(`Unknown command "${raw}". Type "help" for available commands.`);
+  };
 
   return (
     <section className="relative pt-12 pb-14 sm:pt-16 sm:pb-16">
@@ -58,12 +101,7 @@ export default function HeroTerminal() {
           <div className="flex flex-wrap gap-3">
             <Link
               to="/projects"
-              className="font-mono-ui inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-medium transition-transform active:scale-[0.98]"
-              style={{
-                backgroundColor: 'var(--accent)',
-                color: 'var(--accent-ink)',
-                boxShadow: '0 8px 24px -10px var(--accent-glow)',
-              }}
+              className="btn-primary font-mono-ui inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-medium"
             >
               Explore case studies <ArrowRight size={15} />
             </Link>
@@ -71,24 +109,14 @@ export default function HeroTerminal() {
             <a
               href={PROFILE.cvUrl}
               download="Md_Nurul_Alam_CV.pdf"
-              className="font-mono-ui inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-medium transition-colors"
-              style={{
-                borderColor: 'var(--amber)',
-                color: 'var(--amber)',
-                backgroundColor: 'var(--amber-soft)',
-              }}
+              className="btn-amber font-mono-ui inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-medium"
             >
               <Download size={15} /> Download CV
             </a>
 
             <Link
               to="/contact"
-              className="font-mono-ui inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-medium transition-colors"
-              style={{
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--ink)',
-                backgroundColor: 'var(--surface)',
-              }}
+              className="btn-surface font-mono-ui inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-medium"
             >
               <Mail size={15} /> Contact &amp; Resume
             </Link>
@@ -121,7 +149,10 @@ export default function HeroTerminal() {
                     type="button"
                     role="tab"
                     aria-selected={selected}
-                    onClick={() => setActiveTab(key)}
+                    onClick={() => {
+                      setActiveTab(key);
+                      setCmdReply(null);
+                    }}
                     className="font-mono-ui cursor-pointer rounded-md px-2 py-1 text-[11px] transition-colors"
                     style={{
                       backgroundColor: selected ? 'var(--accent-soft)' : 'transparent',
@@ -137,30 +168,69 @@ export default function HeroTerminal() {
           </div>
 
           <div
-            className="font-mono-ui min-h-[305px] p-5 text-[12.5px] leading-relaxed"
+            className="font-mono-ui flex min-h-[315px] flex-col justify-between p-5 text-[12.5px] leading-relaxed"
             style={{ backgroundColor: 'var(--surface-inset)', color: 'var(--ink)' }}
           >
-            <div className="mb-3 flex items-center gap-2">
-              <span style={{ color: 'var(--accent)' }}>$</span>
-              <span style={{ color: 'var(--ink)' }}>{currentView.cmd}</span>
+            <div>
+              <div className="mb-3 flex items-center gap-2">
+                <span style={{ color: 'var(--accent)' }}>$</span>
+                <span style={{ color: 'var(--ink)' }}>{currentView.cmd}</span>
+              </div>
+
+              <div className="space-y-1.5">
+                {currentView.lines.map((line, idx) => {
+                  let color = 'var(--ink-secondary)';
+                  let extraClass = '';
+                  if (line.kind === 'open') color = 'var(--accent)';
+                  if (line.kind === 'head') {
+                    color = 'var(--amber)';
+                    extraClass = 'pt-2 font-medium';
+                  }
+                  if (line.to) {
+                    return (
+                      <div key={`${activeTab}-${idx}`}>
+                        <Link
+                          to={line.to}
+                          className="inline-block whitespace-pre-wrap break-words underline-offset-4 hover:underline"
+                          style={{ color }}
+                        >
+                          {line.text}
+                        </Link>
+                      </div>
+                    );
+                  }
+                  return (
+                    <div key={`${activeTab}-${idx}`} className={`whitespace-pre-wrap break-words ${extraClass}`} style={{ color }}>
+                      {line.text}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="space-y-1.5">
-              {currentView.lines.map((line, idx) => {
-                let color = 'var(--ink-secondary)';
-                let extraClass = '';
-                if (line.kind === 'open') color = 'var(--accent)';
-                if (line.kind === 'head') {
-                  color = 'var(--amber)';
-                  extraClass = 'pt-2 font-medium';
-                }
-                return (
-                  <div key={`${activeTab}-${idx}`} className={`whitespace-pre-wrap break-words ${extraClass}`} style={{ color }}>
-                    {line.text}
-                  </div>
-                );
-              })}
-            </div>
+            <form
+              onSubmit={handleTerminalSubmit}
+              className="mt-4 border-t pt-3"
+              style={{ borderColor: 'var(--border-subtle)' }}
+            >
+              {cmdReply && (
+                <div className="mb-2 text-[11.5px]" style={{ color: 'var(--amber)' }}>
+                  {cmdReply}
+                </div>
+              )}
+              <label className="flex items-center gap-2">
+                <span style={{ color: 'var(--accent)' }}>$</span>
+                <input
+                  type="text"
+                  value={cmdInput}
+                  onChange={(e) => setCmdInput(e.target.value)}
+                  placeholder="type 'help', 'mipro', 'projects', or 'cv'..."
+                  aria-label="Interactive terminal command input"
+                  className="w-full bg-transparent text-xs outline-none"
+                  style={{ color: 'var(--ink)' }}
+                />
+              </label>
+            </form>
           </div>
         </div>
       </div>

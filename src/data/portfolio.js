@@ -84,9 +84,9 @@ export const TERMINAL_VIEWS = {
       { kind: 'dim', text: 'Offices  : Baridhara Corporate Office · Motijheel Workstation (Dhaka)' },
       { kind: 'dim', text: 'Degree   : B.Sc. in CSE, IIUC (Graduated August 2026)' },
       { kind: 'head', text: 'ROUTE     MODULE              DESCRIPTION' },
-      { kind: 'open', text: '/experience   career-dossier  Data Edge Ltd, PC Tech, IIUC, Certs' },
-      { kind: 'open', text: '/projects     case-studies    9 deep-dives incl. Mipro ERP & NIDS' },
-      { kind: 'open', text: '/skills       systems-lab     Enterprise HW, SecOps, Full-Stack & CP' },
+      { kind: 'open', text: '/experience   career-dossier  Data Edge Ltd, PC Tech, IIUC, Certs', to: '/experience' },
+      { kind: 'open', text: '/projects     case-studies    9 deep-dives incl. Mipro ERP & NIDS', to: '/projects' },
+      { kind: 'open', text: '/skills       systems-lab     Enterprise HW, SecOps, Full-Stack & CP', to: '/skills' },
     ],
   },
   'hpe-ops': {
@@ -290,6 +290,8 @@ export const PROJECTS = [
     role: 'Full-Stack Collaborator',
     visibility: 'Private Collaborator Repo',
     featured: true,
+    image: '/assets/mipro_erp.jpg',
+    imageFit: 'contain',
     accentTheme: 'teal',
     tags: ['TypeScript', 'React 19', 'Express', 'PostgreSQL', 'Drizzle ORM', 'Supabase'],
     summary:
@@ -359,8 +361,10 @@ export const PROJECTS = [
     date: '11/2026',
     category: 'Enterprise & Full-Stack',
     role: 'Founding Member & Web Engineer',
-    visibility: 'Public Repo',
+    visibility: 'Public Repo · Live',
     featured: true,
+    image: '/assets/service_for_humanity.jpg',
+    liveUrl: 'https://serviceforhumanity.vercel.app',
     accentTheme: 'teal',
     tags: ['React 18', 'Vite', 'React Router', 'Lenis', 'English & বাংলা'],
     summary:
@@ -499,6 +503,7 @@ export const PROJECTS = [
     role: 'Frontend & Math Developer',
     visibility: 'Public Repo',
     featured: false,
+    schematic: 'ode',
     accentTheme: 'amber',
     tags: ['JavaScript', 'HTML5', 'CSS3', 'Euler / Heun / RK4'],
     summary:
@@ -532,6 +537,7 @@ export const PROJECTS = [
     role: 'Android Developer',
     visibility: 'Public Repo',
     featured: false,
+    schematic: 'notes',
     accentTheme: 'indigo',
     tags: ['Java', 'Android Studio', 'Email Verification', 'CRUD'],
     summary:

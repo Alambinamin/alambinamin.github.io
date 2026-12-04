@@ -62,16 +62,18 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
                 key={item.to}
                 to={item.to}
                 end={item.end}
-                className="font-mono-ui relative flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs transition-colors"
-                style={({ isActive }) => ({
-                  color: isActive ? 'var(--accent)' : 'var(--ink-secondary)',
-                  backgroundColor: isActive ? 'var(--accent-soft)' : 'transparent',
-                })}
               >
-                <span className="text-[10px]" style={{ color: 'var(--amber)' }}>
-                  {item.port}
-                </span>
-                <span>{item.label}</span>
+                {({ isActive }) => (
+                  <span
+                    data-active={isActive}
+                    className="nav-pill-link font-mono-ui relative flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs"
+                  >
+                    <span className="text-[10px]" style={{ color: 'var(--amber)' }}>
+                      {item.port}
+                    </span>
+                    <span>{item.label}</span>
+                  </span>
+                )}
               </NavLink>
             ))}
           </nav>
@@ -81,12 +83,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
               type="button"
               onClick={onOpenPalette}
               aria-label="Open quick jump command palette"
-              className="font-mono-ui hidden cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[11px] transition-colors sm:inline-flex"
-              style={{
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--ink-secondary)',
-                backgroundColor: 'var(--surface-elevated)',
-              }}
+              className="btn-surface font-mono-ui hidden cursor-pointer items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[11px] sm:inline-flex"
             >
               <Command size={12} />
               <span>Quick Jump</span>
@@ -103,12 +100,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
               onClick={onToggleTheme}
               aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
               aria-pressed={theme === 'light'}
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border transition-colors"
-              style={{
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--ink-secondary)',
-                backgroundColor: 'var(--surface-elevated)',
-              }}
+              className="btn-surface flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl"
             >
               {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
             </button>
@@ -118,12 +110,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
               aria-expanded={menuOpen}
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border md:hidden"
-              style={{
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--ink)',
-                backgroundColor: 'var(--surface-elevated)',
-              }}
+              className="btn-surface flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl md:hidden"
             >
               {menuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -164,12 +151,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
               setMenuOpen(false);
               onOpenPalette();
             }}
-            className="font-mono-ui mt-2 inline-flex cursor-pointer items-center gap-2 rounded-xl border px-4 py-2 text-xs"
-            style={{
-              borderColor: 'var(--border-strong)',
-              backgroundColor: 'var(--accent-soft)',
-              color: 'var(--accent)',
-            }}
+            className="btn-surface font-mono-ui mt-2 inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs"
           >
             <Command size={14} /> Quick Jump
           </button>

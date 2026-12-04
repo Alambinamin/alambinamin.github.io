@@ -89,13 +89,12 @@ export default function ProjectsPage() {
       ) : (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((project, idx) => (
-            <div
-              key={`${category}-${project.slug}`}
-              className="card-enter"
-              style={{ animationDelay: `${idx * 55}ms` }}
+            <Reveal
+              key={`${category}-${query}-${project.slug}`}
+              delay={(idx % 3) * 75}
             >
               <ProjectCard project={project} />
-            </div>
+            </Reveal>
           ))}
         </div>
       )}

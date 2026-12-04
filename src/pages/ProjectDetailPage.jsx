@@ -59,24 +59,36 @@ export default function ProjectDetailPage() {
                 <h1 className="font-display text-2xl font-bold sm:text-3xl">{project.title}</h1>
               </div>
 
-              {project.repoUrl ? (
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono-ui inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-medium"
-                  style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
-                >
-                  Open Repository <ExternalLink size={14} />
-                </a>
-              ) : (
-                <div
-                  className="font-mono-ui inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs"
-                  style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--surface-inset)', color: 'var(--ink-secondary)' }}
-                >
-                  <Lock size={14} style={{ color: 'var(--amber)' }} /> {project.repoNote}
-                </div>
-              )}
+              <div className="flex flex-wrap items-center gap-2.5">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-amber font-mono-ui inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-medium"
+                  >
+                    Visit Live Site <ExternalLink size={14} />
+                  </a>
+                )}
+
+                {project.repoUrl ? (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary font-mono-ui inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-medium"
+                  >
+                    Open Repository <ExternalLink size={14} />
+                  </a>
+                ) : (
+                  <div
+                    className="font-mono-ui inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs"
+                    style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--surface-inset)', color: 'var(--ink-secondary)' }}
+                  >
+                    <Lock size={14} style={{ color: 'var(--amber)' }} /> {project.repoNote}
+                  </div>
+                )}
+              </div>
             </div>
 
             <p className="mt-4 max-w-3xl text-base leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
@@ -98,10 +110,10 @@ export default function ProjectDetailPage() {
         </article>
       </Reveal>
 
-      <Reveal delay={60}>
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-          {project.metrics.map((m) => (
-            <div key={m.label} className="surface-card rounded-xl p-4">
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        {project.metrics.map((m, mIdx) => (
+          <Reveal key={`${project.slug}-${m.label}`} delay={mIdx * 55}>
+            <div className="surface-card h-full rounded-xl p-4 transition-transform duration-200 hover:-translate-y-0.5">
               <div className="font-mono-ui text-[11px]" style={{ color: 'var(--ink-muted)' }}>
                 {m.label}
               </div>
@@ -109,24 +121,23 @@ export default function ProjectDetailPage() {
                 {m.value}
               </div>
             </div>
-          ))}
-        </div>
-      </Reveal>
+          </Reveal>
+        ))}
+      </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-        <Reveal delay={90}>
-          <section className="surface-card h-full rounded-2xl p-6 sm:p-7">
+        <section className="surface-card h-full rounded-2xl p-6 sm:p-7">
+          <Reveal>
             <div className="mb-4 flex items-center gap-2.5">
               <Layers size={18} style={{ color: 'var(--amber)' }} />
               <h2 className="font-display text-xl font-semibold">System Architecture &amp; Data Flow</h2>
             </div>
+          </Reveal>
 
-            <div className="space-y-3">
-              {project.architecture.map((step, sIdx) => (
-                <div
-                  key={step.stage}
-                  className="surface-inset relative flex gap-4 rounded-xl p-4"
-                >
+          <div className="space-y-3">
+            {project.architecture.map((step, sIdx) => (
+              <Reveal key={`${project.slug}-${step.stage}`} delay={sIdx * 65}>
+                <div className="surface-inset relative flex gap-4 rounded-xl p-4">
                   <span
                     className="font-mono-ui flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-semibold"
                     style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
@@ -140,10 +151,10 @@ export default function ProjectDetailPage() {
                     </p>
                   </div>
                 </div>
-              ))}
-            </div>
-          </section>
-        </Reveal>
+              </Reveal>
+            ))}
+          </div>
+        </section>
 
         <div className="flex flex-col gap-6">
           <Reveal delay={120}>
@@ -191,7 +202,8 @@ export default function ProjectDetailPage() {
         </div>
       </div>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-2">
+      <Reveal delay={80}>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
         <Link
           to={`/projects/${prev.slug}`}
           className="surface-card flex items-center justify-between gap-4 rounded-2xl p-5 transition-transform hover:-translate-y-0.5"
@@ -218,6 +230,7 @@ export default function ProjectDetailPage() {
           </div>
         </Link>
       </div>
+      </Reveal>
     </div>
   );
 }
