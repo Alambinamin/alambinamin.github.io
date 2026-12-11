@@ -1,5 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, FolderTree, Layers, Lock } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, FolderTree, Layers, Lock } from 'lucide-react';
+import Eyebrow from '../components/Eyebrow';
+import IsoScene from '../components/IsoScene';
 import { ProjectVisualHeader } from '../components/ProjectCard';
 import Reveal from '../components/Reveal';
 import { PROJECTS } from '../data/portfolio';
@@ -10,14 +12,13 @@ export default function ProjectDetailPage() {
 
   if (idx === -1) {
     return (
-      <div className="mx-auto max-w-[1140px] px-6 py-24 text-center">
-        <h1 className="font-display text-2xl font-bold">Case study not found</h1>
-        <Link
-          to="/projects"
-          className="font-mono-ui mt-6 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-medium"
-          style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
-        >
-          <ArrowLeft size={14} /> Back to all projects
+      <div className="site-container pt-40 pb-28 text-center">
+        <h1 className="font-display text-3xl font-semibold text-[#f0f7ff]">Project case study not found</h1>
+        <p className="mt-3 text-base" style={{ color: 'var(--text-2)' }}>
+          The project link may have moved. Browse the full directory below.
+        </p>
+        <Link to="/projects" className="btn-primary mt-7">
+          <ArrowLeft size={15} /> Back to all projects
         </Link>
       </div>
     );
@@ -28,46 +29,59 @@ export default function ProjectDetailPage() {
   const next = PROJECTS[(idx + 1) % PROJECTS.length];
 
   return (
-    <div className="mx-auto max-w-[1140px] px-6 pt-10 pb-20">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <Link
-          to="/projects"
-          className="font-mono-ui inline-flex items-center gap-2 text-xs transition-colors hover:underline"
-          style={{ color: 'var(--accent)' }}
-        >
-          <ArrowLeft size={14} /> Back to Projects
-        </Link>
-        <span className="font-mono-ui text-xs" style={{ color: 'var(--ink-muted)' }}>
-          Case Study {idx + 1} / {PROJECTS.length}
-        </span>
-      </div>
+    <div>
+      {/* Subpage Hero */}
+      <section className="frame-grid relative overflow-hidden pt-32 pb-14 sm:pt-36 sm:pb-16">
+        <div className="site-container">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+            <Link to="/projects" className="link-arrow text-sm">
+              <ArrowLeft size={15} /> All Projects
+            </Link>
+            <span className="text-xs font-medium" style={{ color: 'var(--text-3)' }}>
+              Case Study {idx + 1} of {PROJECTS.length}
+            </span>
+          </div>
 
-      <Reveal>
-        <article className="surface-card overflow-hidden rounded-2xl">
-          <ProjectVisualHeader project={project} />
-
-          <div className="p-6 sm:p-8">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <div className="font-mono-ui mb-2 flex flex-wrap items-center gap-2 text-xs">
-                  <span style={{ color: 'var(--amber)' }}>{project.category}</span>
-                  <span style={{ color: 'var(--ink-muted)' }}>·</span>
-                  <span style={{ color: 'var(--ink-secondary)' }}>{project.role}</span>
-                  <span style={{ color: 'var(--ink-muted)' }}>·</span>
-                  <span style={{ color: 'var(--ink-muted)' }}>{project.date}</span>
-                </div>
-                <h1 className="font-display text-2xl font-bold sm:text-3xl">{project.title}</h1>
+          <div className="grid items-center gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
+            <Reveal>
+              <div className="flex flex-wrap items-center gap-3">
+                <Eyebrow>{project.category}</Eyebrow>
+                {project.liveUrl && (
+                  <span className="badge-live">
+                    <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-[#3ddc97]" />
+                    Live Platform
+                  </span>
+                )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5">
+              <h1
+                className="font-display mt-4 font-semibold tracking-[-0.038em] text-[#f0f7ff]"
+                style={{ fontSize: 'clamp(30px, 4.4vw, 56px)', lineHeight: 1.05 }}
+              >
+                {project.title}
+              </h1>
+
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-sm" style={{ color: 'var(--text-3)' }}>
+                <span>{project.role}</span>
+                <span>·</span>
+                <span>{project.date}</span>
+                <span>·</span>
+                <span>{project.visibility}</span>
+              </div>
+
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: 'var(--text-2)' }}>
+                {project.summary}
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-amber font-mono-ui inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-medium"
+                    className="btn-primary"
                   >
-                    Visit Live Site <ExternalLink size={14} />
+                    Visit Live Site <ArrowUpRight size={16} />
                   </a>
                 )}
 
@@ -76,161 +90,188 @@ export default function ProjectDetailPage() {
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-primary font-mono-ui inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-medium"
+                    className={project.liveUrl ? 'btn-ghost' : 'btn-primary'}
                   >
-                    Open Repository <ExternalLink size={14} />
+                    View on GitHub <ArrowUpRight size={16} />
                   </a>
                 ) : (
-                  <div
-                    className="font-mono-ui inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs"
-                    style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--surface-inset)', color: 'var(--ink-secondary)' }}
-                  >
-                    <Lock size={14} style={{ color: 'var(--amber)' }} /> {project.repoNote}
+                  <div className="glass inline-flex items-center gap-2 px-4 py-3 text-xs font-medium" style={{ color: 'var(--text-2)' }}>
+                    <Lock size={14} style={{ color: 'var(--cyan)' }} />
+                    <span>{project.repoNote}</span>
                   </div>
                 )}
               </div>
-            </div>
 
-            <p className="mt-4 max-w-3xl text-base leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-              {project.summary}
-            </p>
-
-            <div className="mt-6 flex flex-wrap gap-2">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="font-mono-ui rounded-md px-2.5 py-1 text-xs"
-                  style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-        </article>
-      </Reveal>
-
-      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-        {project.metrics.map((m, mIdx) => (
-          <Reveal key={`${project.slug}-${m.label}`} delay={mIdx * 55}>
-            <div className="surface-card h-full rounded-xl p-4 transition-transform duration-200 hover:-translate-y-0.5">
-              <div className="font-mono-ui text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                {m.label}
-              </div>
-              <div className="font-display mt-1 text-lg font-semibold" style={{ color: 'var(--accent)' }}>
-                {m.value}
-              </div>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-        <section className="surface-card h-full rounded-2xl p-6 sm:p-7">
-          <Reveal>
-            <div className="mb-4 flex items-center gap-2.5">
-              <Layers size={18} style={{ color: 'var(--amber)' }} />
-              <h2 className="font-display text-xl font-semibold">System Architecture &amp; Data Flow</h2>
-            </div>
-          </Reveal>
-
-          <div className="space-y-3">
-            {project.architecture.map((step, sIdx) => (
-              <Reveal key={`${project.slug}-${step.stage}`} delay={sIdx * 65}>
-                <div className="surface-inset relative flex gap-4 rounded-xl p-4">
-                  <span
-                    className="font-mono-ui flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-semibold"
-                    style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
-                  >
-                    0{sIdx + 1}
+              <div className="mt-7 flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <span key={tag} className="tag-chip">
+                    {tag}
                   </span>
-                  <div>
-                    <div className="font-display text-sm font-semibold">{step.stage}</div>
-                    <p className="mt-1 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                      {step.detail}
-                    </p>
+                ))}
+              </div>
+            </Reveal>
+
+            <IsoScene variant="join" />
+          </div>
+        </div>
+      </section>
+
+      {/* Banner & 4-Metric Strip */}
+      <section className="section-line py-14 lg:py-16">
+        <div className="site-container">
+          <Reveal>
+            <div className="glass overflow-hidden">
+              <ProjectVisualHeader project={project} />
+              <div
+                className="grid grid-cols-2 gap-6 p-6 sm:grid-cols-4 sm:p-7"
+                style={{ backgroundColor: 'rgba(14, 27, 61, 0.55)' }}
+              >
+                {project.metrics.map((m) => (
+                  <div key={m.label}>
+                    <div className="text-xs font-medium uppercase tracking-[0.1em]" style={{ color: 'var(--text-3)' }}>
+                      {m.label}
+                    </div>
+                    <div className="font-display mt-1 text-lg font-semibold text-[#f0f7ff] sm:text-xl">
+                      {m.value}
+                    </div>
                   </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Detailed Engineering Breakdown */}
+          <div className="mt-10 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+            <section className="glass p-6 sm:p-8">
+              <Reveal>
+                <div className="mb-6 flex items-center gap-2.5">
+                  <Layers size={19} style={{ color: 'var(--cyan)' }} />
+                  <h2 className="font-display text-xl font-semibold text-[#f0f7ff]">
+                    How It Works — System Architecture
+                  </h2>
                 </div>
               </Reveal>
-            ))}
+
+              <div className="space-y-3.5">
+                {project.architecture.map((step, sIdx) => (
+                  <Reveal key={`${project.slug}-${step.stage}`} delay={sIdx * 60}>
+                    <div className="chip-card flex gap-4 p-4 sm:p-5">
+                      <span
+                        className="font-display flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border text-xs font-semibold"
+                        style={{
+                          borderColor: 'rgba(0, 198, 255, 0.38)',
+                          backgroundColor: 'rgba(0, 198, 255, 0.08)',
+                          color: 'var(--cyan)',
+                        }}
+                      >
+                        0{sIdx + 1}
+                      </span>
+                      <div>
+                        <h3 className="font-display text-base font-semibold text-[#f0f7ff]">
+                          {step.stage}
+                        </h3>
+                        <p className="mt-1 text-sm leading-relaxed" style={{ color: 'var(--text-2)' }}>
+                          {step.detail}
+                        </p>
+                      </div>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </section>
+
+            <div className="flex flex-col gap-6">
+              <Reveal delay={80}>
+                <section className="glass p-6 sm:p-7">
+                  <h2 className="font-display text-lg font-semibold text-[#f0f7ff]">
+                    The Challenge
+                  </h2>
+                  <p className="mt-3 text-[15px] leading-relaxed" style={{ color: 'var(--text-2)' }}>
+                    {project.problem}
+                  </p>
+                </section>
+              </Reveal>
+
+              <Reveal delay={120}>
+                <section className="glass p-6 sm:p-7">
+                  <h2 className="font-display mb-3.5 text-lg font-semibold text-[#f0f7ff]">
+                    Key Outcomes
+                  </h2>
+                  <ul className="space-y-3 text-[15px] leading-relaxed" style={{ color: 'var(--text-2)' }}>
+                    {project.highlights.map((h, i) => (
+                      <li key={i} className="flex items-start gap-2.5">
+                        <CheckCircle2 size={17} className="mt-0.5 shrink-0" style={{ color: 'var(--cyan)' }} />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </Reveal>
+
+              <Reveal delay={160}>
+                <section className="glass p-6 sm:p-7">
+                  <div className="mb-3.5 flex items-center gap-2">
+                    <FolderTree size={16} style={{ color: 'var(--cyan)' }} />
+                    <h2 className="font-display text-base font-semibold text-[#f0f7ff]">
+                      Key Project Modules
+                    </h2>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {project.modules.map((mod) => (
+                      <code
+                        key={mod}
+                        className="font-code rounded-[4px] border px-2.5 py-1 text-xs"
+                        style={{
+                          borderColor: 'var(--line)',
+                          backgroundColor: 'var(--bg-2)',
+                          color: 'var(--text-2)',
+                        }}
+                      >
+                        {mod}
+                      </code>
+                    ))}
+                  </div>
+                </section>
+              </Reveal>
+            </div>
           </div>
-        </section>
 
-        <div className="flex flex-col gap-6">
-          <Reveal delay={120}>
-            <section className="surface-card rounded-2xl p-6">
-              <h2 className="font-display text-lg font-semibold">Problem &amp; Engineering Scope</h2>
-              <p className="mt-2.5 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                {project.problem}
-              </p>
-            </section>
-          </Reveal>
+          {/* Previous / Next Navigation */}
+          <Reveal delay={80}>
+            <div className="mt-12 grid gap-4 pb-8 sm:grid-cols-2">
+              <Link
+                to={`/projects/${prev.slug}`}
+                className="glass glass-hover group flex items-center justify-between gap-4 p-6"
+              >
+                <div>
+                  <div className="text-xs font-medium" style={{ color: 'var(--text-3)' }}>
+                    ← Previous Case Study
+                  </div>
+                  <div className="font-display mt-1 text-lg font-semibold text-[#f0f7ff] transition-colors group-hover:text-[#00c6ff]">
+                    {prev.shortTitle}
+                  </div>
+                </div>
+                <ArrowLeft size={17} style={{ color: 'var(--cyan)' }} />
+              </Link>
 
-          <Reveal delay={160}>
-            <section className="surface-card rounded-2xl p-6">
-              <h2 className="font-display mb-3 text-lg font-semibold">Key Outcomes</h2>
-              <ul className="space-y-2.5 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                {project.highlights.map((h, i) => (
-                  <li key={i} className="flex items-start gap-2.5">
-                    <CheckCircle2 size={16} className="mt-0.5 shrink-0" style={{ color: 'var(--accent)' }} />
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </Reveal>
-
-          <Reveal delay={200}>
-            <section className="surface-card rounded-2xl p-6">
-              <div className="mb-3 flex items-center gap-2">
-                <FolderTree size={16} style={{ color: 'var(--amber)' }} />
-                <h2 className="font-display text-base font-semibold">Verified Modules</h2>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {project.modules.map((mod) => (
-                  <code
-                    key={mod}
-                    className="font-mono-ui rounded px-2.5 py-1 text-xs"
-                    style={{ backgroundColor: 'var(--surface-inset)', color: 'var(--ink-secondary)' }}
-                  >
-                    {mod}
-                  </code>
-                ))}
-              </div>
-            </section>
+              <Link
+                to={`/projects/${next.slug}`}
+                className="glass glass-hover group flex items-center justify-between gap-4 p-6 text-right"
+              >
+                <ArrowRight size={17} style={{ color: 'var(--cyan)' }} />
+                <div>
+                  <div className="text-xs font-medium" style={{ color: 'var(--text-3)' }}>
+                    Next Case Study →
+                  </div>
+                  <div className="font-display mt-1 text-lg font-semibold text-[#f0f7ff] transition-colors group-hover:text-[#00c6ff]">
+                    {next.shortTitle}
+                  </div>
+                </div>
+              </Link>
+            </div>
           </Reveal>
         </div>
-      </div>
-
-      <Reveal delay={80}>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
-        <Link
-          to={`/projects/${prev.slug}`}
-          className="surface-card flex items-center justify-between gap-4 rounded-2xl p-5 transition-transform hover:-translate-y-0.5"
-        >
-          <div>
-            <div className="font-mono-ui text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-              ← Previous Case Study
-            </div>
-            <div className="font-display mt-1 font-semibold">{prev.shortTitle}</div>
-          </div>
-          <ArrowLeft size={16} style={{ color: 'var(--accent)' }} />
-        </Link>
-
-        <Link
-          to={`/projects/${next.slug}`}
-          className="surface-card flex items-center justify-between gap-4 rounded-2xl p-5 text-right transition-transform hover:-translate-y-0.5"
-        >
-          <ArrowRight size={16} style={{ color: 'var(--accent)' }} />
-          <div>
-            <div className="font-mono-ui text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-              Next Case Study →
-            </div>
-            <div className="font-display mt-1 font-semibold">{next.shortTitle}</div>
-          </div>
-        </Link>
-      </div>
-      </Reveal>
+      </section>
     </div>
   );
 }

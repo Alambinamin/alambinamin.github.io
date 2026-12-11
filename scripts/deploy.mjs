@@ -1,7 +1,9 @@
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+
+const pkg = JSON.parse(readFileSync(resolve('package.json'), 'utf8'));
 
 const repoUrl = 'https://github.com/Alambinamin/alambinamin.github.io.git';
 const distDir = resolve('dist');
@@ -13,15 +15,15 @@ function findBin(name, fallbackWinPath) {
   return name;
 }
 
-const npmBin = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+const viteBin = resolve('node_modules/vite/bin/vite.js');
 const minGitDir = process.env.LOCALAPPDATA
   ? join(process.env.LOCALAPPDATA, 'Programs', 'MinGit', 'cmd')
   : '';
 const gitBin = findBin('git', minGitDir ? join(minGitDir, 'git.exe') : '');
 const ghBin = findBin('gh', minGitDir ? join(minGitDir, 'gh.exe') : '');
 
-console.log('Building production bundle...');
-execFileSync(npmBin, ['run', 'build'], { stdio: 'inherit', shell: process.platform === 'win32' });
+console.log(`Building production bundle v${pkg.version}...`);
+execFileSync(process.execPath, [viteBin, 'build'], { stdio: 'inherit' });
 
 const workDir = mkdtempSync(join(tmpdir(), 'gh-pages-'));
 try {
@@ -32,7 +34,7 @@ try {
   runGit(['config', 'user.name', 'Md. Nurul Alam']);
   runGit(['config', 'user.email', '54368069+Alambinamin@users.noreply.github.com']);
   runGit(['add', '-A']);
-  runGit(['commit', '-m', 'Deploy production portfolio bundle']);
+  runGit(['commit', '-m', `Deploy production portfolio bundle v${pkg.version}`]);
   runGit(['remote', 'add', 'origin', repoUrl]);
   runGit(['push', 'origin', 'gh-pages', '--force']);
 

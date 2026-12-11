@@ -1,11 +1,11 @@
 {
   "name": "Md. Nurul Alam — Portfolio",
-  "short_name": "Reaz Portfolio",
+  "short_name": "Nurul Alam",
   "description": "Junior System Support Engineer & CSE Graduate specializing in HPE Enterprise Systems, Network Defense, and Full-Stack Development.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#07090E",
-  "theme_color": "#07090E",
+  "background_color": "#0b1636",
+  "theme_color": "#0b1636",
   "icons": [
     {
       "src": "/assets/profile.jpg",

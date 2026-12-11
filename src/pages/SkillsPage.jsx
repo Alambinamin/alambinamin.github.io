@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Trophy } from 'lucide-react';
+import { CheckCircle2, Trophy } from 'lucide-react';
+import Eyebrow from '../components/Eyebrow';
+import IsoScene from '../components/IsoScene';
 import Reveal from '../components/Reveal';
 import { ACHIEVEMENTS, LANGUAGES, SKILL_DOMAINS } from '../data/portfolio';
 
@@ -10,173 +12,172 @@ export default function SkillsPage() {
     activeDomain === 'all' ? SKILL_DOMAINS : SKILL_DOMAINS.filter((d) => d.id === activeDomain);
 
   return (
-    <div className="mx-auto max-w-[1140px] px-6 pt-12 pb-20">
-      <Reveal>
-        <div className="mb-8">
-          <span className="font-mono-ui text-xs uppercase tracking-wider" style={{ color: 'var(--amber)' }}>
-            03 · Capabilities &amp; Systems Lab
-          </span>
-          <h1 className="font-display mt-2 text-3xl font-bold sm:text-4xl">
-            Technical Stack &amp; Competitive Programming
-          </h1>
-          <p className="mt-2 max-w-2xl text-base" style={{ color: 'var(--ink-secondary)' }}>
-            Applied tooling across enterprise HPE infrastructure, packet-level security defense, full-stack TypeScript/Python systems, and algorithmic problem solving.
-          </p>
-        </div>
-      </Reveal>
-
-      <Reveal delay={50}>
-        <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter skill domain">
-          <button
-            type="button"
-            onClick={() => setActiveDomain('all')}
-            aria-pressed={activeDomain === 'all'}
-            className="font-mono-ui cursor-pointer rounded-xl border px-3.5 py-2 text-xs transition-colors"
-            style={{
-              borderColor: activeDomain === 'all' ? 'var(--accent)' : 'var(--border-subtle)',
-              backgroundColor: activeDomain === 'all' ? 'var(--accent-soft)' : 'var(--surface)',
-              color: activeDomain === 'all' ? 'var(--accent)' : 'var(--ink-secondary)',
-            }}
-          >
-            All Domains
-          </button>
-          {SKILL_DOMAINS.map((dom) => {
-            const active = activeDomain === dom.id;
-            return (
-              <button
-                key={dom.id}
-                type="button"
-                onClick={() => setActiveDomain(dom.id)}
-                aria-pressed={active}
-                className="font-mono-ui cursor-pointer rounded-xl border px-3.5 py-2 text-xs transition-colors"
-                style={{
-                  borderColor: active ? 'var(--accent)' : 'var(--border-subtle)',
-                  backgroundColor: active ? 'var(--accent-soft)' : 'var(--surface)',
-                  color: active ? 'var(--accent)' : 'var(--ink-secondary)',
-                }}
+    <div>
+      <section className="frame-grid relative overflow-hidden pt-32 pb-16 sm:pt-36 sm:pb-20">
+        <div className="site-container">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.22fr_0.78fr] lg:gap-14">
+            <Reveal>
+              <Eyebrow>Technical Capabilities</Eyebrow>
+              <h1
+                className="font-display mt-4 font-semibold tracking-[-0.04em] text-[#f0f7ff]"
+                style={{ fontSize: 'clamp(36px, 5.2vw, 68px)', lineHeight: 1.02 }}
               >
-                {dom.name}
-              </button>
-            );
-          })}
-        </div>
-      </Reveal>
-
-      <div className="grid gap-6 md:grid-cols-2">
-        {domains.map((domain, idx) => (
-          <Reveal key={`${activeDomain}-${domain.id}`} delay={(idx % 2) * 80}>
-            <section className="surface-card flex h-full flex-col rounded-2xl p-6 transition-transform duration-200 hover:-translate-y-0.5">
-              <h2 className="font-display text-xl font-semibold">{domain.name}</h2>
-              <p className="mt-1 text-sm" style={{ color: 'var(--ink-muted)' }}>
-                {domain.tagline}
+                Practical tooling &amp; <span className="grad-text-frame">problem solving</span>.
+              </h1>
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: 'var(--text-2)' }}>
+                Hands-on skills spanning HPE Enterprise data center hardware, network security analysis, TypeScript/Python full-stack development, and 1,000+ solved algorithmic problems.
               </p>
+            </Reveal>
 
-              <div className="mt-5 space-y-3">
-                {domain.items.map((item) => (
-                  <div key={item.name} className="surface-inset rounded-xl p-3.5">
-                    <div className="font-mono-ui text-xs font-semibold" style={{ color: 'var(--accent)' }}>
-                      {item.name}
+            <IsoScene variant="build" />
+          </div>
+        </div>
+      </section>
+
+      <section className="section-line py-14 lg:py-20">
+        <div className="site-container">
+          <Reveal>
+            <div className="segmented-bar mb-10" role="group" aria-label="Filter skill domain">
+              <button
+                type="button"
+                data-active={activeDomain === 'all'}
+                aria-pressed={activeDomain === 'all'}
+                onClick={() => setActiveDomain('all')}
+                className="segmented-btn"
+              >
+                All Domains
+              </button>
+              {SKILL_DOMAINS.map((dom) => (
+                <button
+                  key={dom.id}
+                  type="button"
+                  data-active={activeDomain === dom.id}
+                  aria-pressed={activeDomain === dom.id}
+                  onClick={() => setActiveDomain(dom.id)}
+                  className="segmented-btn"
+                >
+                  {dom.name}
+                </button>
+              ))}
+            </div>
+          </Reveal>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {domains.map((domain, idx) => (
+              <Reveal key={`${activeDomain}-${domain.id}`} delay={(idx % 2) * 70}>
+                <section className="glass flex h-full flex-col p-6 sm:p-7">
+                  <h2 className="font-display text-xl font-semibold text-[#f0f7ff]">
+                    {domain.name}
+                  </h2>
+                  <p className="mt-1 text-sm" style={{ color: 'var(--text-3)' }}>
+                    {domain.tagline}
+                  </p>
+
+                  <div className="mt-5 space-y-3">
+                    {domain.items.map((item) => (
+                      <div key={item.name} className="chip-card p-4">
+                        <div className="font-display text-sm font-semibold" style={{ color: 'var(--cyan)' }}>
+                          {item.name}
+                        </div>
+                        <div className="mt-1 text-sm leading-relaxed" style={{ color: 'var(--text-2)' }}>
+                          {item.context}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-line py-16 pb-24 lg:py-20">
+        <div className="site-container">
+          <Reveal>
+            <Eyebrow>Competitive Programming &amp; Honors</Eyebrow>
+            <h2 className="font-display mt-3 mb-8 text-2xl font-semibold text-[#f0f7ff] sm:text-3xl">
+              Algorithmic Track Record &amp; Academic Recognition
+            </h2>
+          </Reveal>
+
+          <Reveal delay={60}>
+            <div className="glass mb-6 overflow-hidden">
+              <div
+                className="grid grid-cols-2 gap-6 border-b p-6 sm:grid-cols-4 sm:p-8"
+                style={{ borderColor: 'var(--line)', backgroundColor: 'rgba(14, 27, 61, 0.5)' }}
+              >
+                {ACHIEVEMENTS.stats.map((st) => (
+                  <div key={st.label}>
+                    <div className="font-display text-2xl font-semibold text-[#f0f7ff] sm:text-3xl">
+                      {st.value}
                     </div>
-                    <div className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                      {item.context}
+                    <div className="mt-1 text-xs font-medium uppercase tracking-[0.08em]" style={{ color: 'var(--cyan)' }}>
+                      {st.label}
                     </div>
                   </div>
                 ))}
               </div>
-            </section>
-          </Reveal>
-        ))}
-      </div>
 
-      <section className="mt-14">
-        <Reveal>
-          <h2 className="font-display mb-5 text-2xl font-semibold">Competitive Programming &amp; Recognition</h2>
-        </Reveal>
-
-        <Reveal delay={70}>
-          <div className="surface-card mb-6 overflow-hidden rounded-2xl">
-            <div
-              className="font-mono-ui border-b px-5 py-3 text-xs"
-              style={{
-                backgroundColor: 'var(--surface-elevated)',
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--ink-muted)',
-              }}
-            >
-              $ cat ~/competitive_programming/summary.log
-            </div>
-
-            <div className="grid grid-cols-2 divide-x divide-y sm:grid-cols-4 sm:divide-y-0" style={{ borderColor: 'var(--border-subtle)' }}>
-              {ACHIEVEMENTS.stats.map((st) => (
-                <div key={st.label} className="p-5" style={{ borderColor: 'var(--border-subtle)' }}>
-                  <div className="font-display font-mono-ui text-2xl font-bold sm:text-3xl" style={{ color: 'var(--accent)' }}>
-                    {st.value}
-                  </div>
-                  <div className="font-mono-ui mt-1 text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                    {st.label}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <ul className="space-y-2 border-t p-5 text-sm" style={{ borderColor: 'var(--border-subtle)', color: 'var(--ink-secondary)' }}>
-              {ACHIEVEMENTS.bullets.map((b, i) => (
-                <li key={i} className="relative pl-5">
-                  <span className="absolute left-0" style={{ color: 'var(--accent)' }}>
-                    ✓
-                  </span>
-                  {b}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
-
-        <div className="grid gap-6 lg:grid-cols-[1.3fr_0.7fr]">
-          <Reveal delay={110}>
-            <div className="surface-card flex h-full items-start gap-4 rounded-2xl p-6">
-              <div
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-                style={{ backgroundColor: 'var(--amber-soft)', color: 'var(--amber)' }}
-              >
-                <Trophy size={18} />
-              </div>
-              <div>
-                <blockquote className="text-[15px] italic leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                  &ldquo;{ACHIEVEMENTS.award.quote}&rdquo;
-                </blockquote>
-                <div className="mt-3 flex flex-wrap items-center gap-3">
-                  <span
-                    className="font-mono-ui rounded px-2.5 py-1 text-xs font-medium"
-                    style={{ backgroundColor: 'var(--amber-soft)', color: 'var(--amber)' }}
-                  >
-                    {ACHIEVEMENTS.award.badge}
-                  </span>
-                  <span className="font-mono-ui text-xs" style={{ color: 'var(--ink-muted)' }}>
-                    {ACHIEVEMENTS.award.course}
-                  </span>
-                </div>
-              </div>
+              <ul className="space-y-3 p-6 text-[15px] sm:p-8" style={{ color: 'var(--text-2)' }}>
+                {ACHIEVEMENTS.bullets.map((b, i) => (
+                  <li key={i} className="flex items-start gap-2.5">
+                    <CheckCircle2 size={17} className="mt-0.5 shrink-0" style={{ color: 'var(--cyan)' }} />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </Reveal>
 
-          <Reveal delay={150}>
-            <div className="surface-card flex h-full flex-col justify-center gap-4 rounded-2xl p-6">
-              {LANGUAGES.map((lang) => (
-                <div key={lang.name}>
-                  <div className="mb-1.5 flex items-baseline justify-between">
-                    <span className="font-display text-sm font-semibold">{lang.name}</span>
-                    <span className="font-mono-ui text-xs" style={{ color: 'var(--ink-muted)' }}>
-                      {lang.level}
+          <div className="grid gap-6 lg:grid-cols-[1.3fr_0.7fr]">
+            <Reveal delay={100}>
+              <div className="glass-feature flex h-full items-start gap-4 p-6 sm:p-7">
+                <div
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[6px] border"
+                  style={{
+                    borderColor: 'rgba(0, 198, 255, 0.45)',
+                    backgroundColor: 'rgba(0, 198, 255, 0.12)',
+                    color: 'var(--cyan)',
+                  }}
+                >
+                  <Trophy size={19} />
+                </div>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="badge-cyan">{ACHIEVEMENTS.award.badge}</span>
+                    <span className="text-xs" style={{ color: 'var(--text-2)' }}>
+                      {ACHIEVEMENTS.award.course}
                     </span>
                   </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--surface-inset)' }}>
-                    <div className="h-full rounded-full" style={{ width: `${lang.pct}%`, backgroundColor: 'var(--accent)' }} />
-                  </div>
+                  <p className="mt-3 text-[15.5px] leading-relaxed text-[#f0f7ff]">
+                    &ldquo;{ACHIEVEMENTS.award.quote}&rdquo;
+                  </p>
                 </div>
-              ))}
-            </div>
-          </Reveal>
+              </div>
+            </Reveal>
+
+            <Reveal delay={140}>
+              <div className="glass flex h-full flex-col justify-center gap-5 p-6 sm:p-7">
+                <div className="font-display text-sm font-semibold uppercase tracking-[0.12em]" style={{ color: 'var(--cyan)' }}>
+                  Spoken Languages
+                </div>
+                {LANGUAGES.map((lang) => (
+                  <div key={lang.name}>
+                    <div className="mb-1.5 flex items-baseline justify-between">
+                      <span className="font-display text-sm font-semibold text-[#f0f7ff]">{lang.name}</span>
+                      <span className="text-xs" style={{ color: 'var(--text-3)' }}>
+                        {lang.level}
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: 'var(--bg-2)' }}>
+                      <div className="h-full rounded-full bg-[#00c6ff]" style={{ width: `${lang.pct}%` }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
     </div>

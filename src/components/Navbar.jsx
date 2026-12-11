@@ -1,16 +1,34 @@
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Command, Menu, Moon, Sun, X } from 'lucide-react';
+import { Download, Menu, X } from 'lucide-react';
+import { PROFILE } from '../data/portfolio';
 
 const NAV_ROUTES = [
-  { to: '/', port: '00', label: 'overview', end: true },
-  { to: '/experience', port: '01', label: 'experience' },
-  { to: '/projects', port: '02', label: 'projects' },
-  { to: '/skills', port: '03', label: 'skills' },
-  { to: '/contact', port: '04', label: 'contact' },
+  { to: '/', label: 'Home', end: true },
+  { to: '/projects', label: 'Projects' },
+  { to: '/experience', label: 'Experience' },
+  { to: '/skills', label: 'Skills' },
+  { to: '/contact', label: 'Contact' },
 ];
 
-export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
+export function BrandMark() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 28 28"
+      className="h-7 w-7 shrink-0"
+      style={{ filter: 'drop-shadow(0 0 10px rgba(0, 198, 255, 0.35))' }}
+    >
+      <rect x="2" y="2" width="15" height="15" fill="#f0f7ff" />
+      <rect x="20" y="2" width="6" height="6" fill="#00c6ff" />
+      <rect x="20" y="11" width="6" height="6" fill="#3158b8" />
+      <rect x="2" y="20" width="6" height="6" fill="#00c6ff" />
+      <rect x="11" y="20" width="15" height="6" fill="#f0f7ff" fillOpacity="0.88" />
+    </svg>
+  );
+}
+
+export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -39,122 +57,111 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
     };
   }, [menuOpen]);
 
+  const activeSurface = scrolled || menuOpen;
+
   return (
     <>
-      <header className="sticky top-3 z-50 px-4 sm:px-6">
-        <div
-          className={`relative mx-auto flex max-w-[1140px] items-center justify-between overflow-hidden rounded-2xl border px-4 py-2.5 backdrop-blur-xl transition-all duration-200 sm:px-5 ${
-            scrolled ? 'shadow-xl shadow-black/25' : ''
-          }`}
-          style={{
-            backgroundColor: 'color-mix(in srgb, var(--surface) 84%, transparent)',
-            borderColor: scrolled ? 'var(--border-strong)' : 'var(--border-subtle)',
-          }}
-        >
-          <NavLink to="/" className="font-mono-ui text-sm font-semibold tracking-tight" style={{ color: 'var(--accent)' }}>
-            reaz<span style={{ color: 'var(--ink-muted)' }}>@</span>data-edge
-            <span style={{ color: 'var(--ink-muted)' }}>:~$</span>
-          </NavLink>
-
-          <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
-            {NAV_ROUTES.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-              >
-                {({ isActive }) => (
-                  <span
-                    data-active={isActive}
-                    className="nav-pill-link font-mono-ui relative flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs"
-                  >
-                    <span className="text-[10px]" style={{ color: 'var(--amber)' }}>
-                      {item.port}
-                    </span>
-                    <span>{item.label}</span>
-                  </span>
-                )}
-              </NavLink>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onOpenPalette}
-              aria-label="Open quick jump command palette"
-              className="btn-surface font-mono-ui hidden cursor-pointer items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[11px] sm:inline-flex"
-            >
-              <Command size={12} />
-              <span>Quick Jump</span>
-              <kbd
-                className="rounded px-1.5 py-0.5 text-[10px]"
-                style={{ backgroundColor: 'var(--surface-inset)', color: 'var(--ink-muted)' }}
-              >
-                Ctrl K
-              </kbd>
-            </button>
-
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-              aria-pressed={theme === 'light'}
-              className="btn-surface flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl"
-            >
-              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setMenuOpen((prev) => !prev)}
-              aria-label="Toggle navigation menu"
-              aria-expanded={menuOpen}
-              className="btn-surface flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl md:hidden"
-            >
-              {menuOpen ? <X size={18} /> : <Menu size={18} />}
-            </button>
-          </div>
-
+      <header className="fixed top-4 right-0 left-0 z-50">
+        <div className="site-container">
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 left-0 h-[2px] transition-[width] duration-150"
-            style={{ width: `${progress}%`, backgroundColor: 'var(--accent)' }}
-          />
+            className="relative flex h-16 items-center justify-between overflow-hidden rounded-[8px] border px-4 transition-all duration-200 sm:px-6"
+            style={{
+              backgroundColor: activeSurface ? 'rgba(11, 22, 54, 0.80)' : 'transparent',
+              borderColor: activeSurface ? 'var(--line)' : 'transparent',
+              backdropFilter: activeSurface ? 'blur(20px) saturate(160%)' : 'none',
+              boxShadow: activeSurface ? '0 8px 32px rgba(0, 0, 0, 0.32)' : 'none',
+            }}
+          >
+            <NavLink to="/" className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+              <BrandMark />
+              <span className="font-display whitespace-nowrap text-sm font-bold tracking-[0.04em] text-[#f0f7ff] sm:text-[15px]">
+                MD. NURUL ALAM
+              </span>
+            </NavLink>
+
+            <nav aria-label="Primary" className="hidden items-center gap-1.5 md:flex">
+              {NAV_ROUTES.map((item) => (
+                <NavLink key={item.to} to={item.to} end={item.end}>
+                  {({ isActive }) => (
+                    <span data-active={isActive} className="nav-link-item">
+                      {item.label}
+                    </span>
+                  )}
+                </NavLink>
+              ))}
+            </nav>
+
+            <div className="flex items-center gap-2.5">
+              <a
+                href={PROFILE.cvUrl}
+                download="Md_Nurul_Alam_CV.pdf"
+                className="nav-cta hidden sm:inline-flex"
+              >
+                <Download size={14} />
+                <span>Download CV</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={() => setMenuOpen((prev) => !prev)}
+                aria-label="Toggle navigation menu"
+                aria-expanded={menuOpen}
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-[4px] border transition-colors md:hidden"
+                style={{
+                  borderColor: 'var(--line-2)',
+                  backgroundColor: 'var(--surface)',
+                  color: 'var(--text)',
+                }}
+              >
+                {menuOpen ? <X size={18} /> : <Menu size={18} />}
+              </button>
+            </div>
+
+            {scrolled && progress > 0 && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 left-0 h-[1.5px] transition-[width] duration-150"
+                style={{ width: `${progress}%`, backgroundColor: 'var(--cyan)' }}
+              />
+            )}
+          </div>
         </div>
       </header>
 
       {menuOpen && (
         <div
-          className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-5 backdrop-blur-xl md:hidden"
-          style={{ backgroundColor: 'color-mix(in srgb, var(--canvas) 95%, transparent)' }}
+          className="fixed inset-0 z-40 flex flex-col justify-between px-6 pt-28 pb-10 backdrop-blur-xl md:hidden"
+          style={{ backgroundColor: 'rgba(11, 22, 54, 0.96)' }}
         >
-          {NAV_ROUTES.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              className="font-mono-ui flex items-center gap-2.5 text-lg transition-colors"
-              style={({ isActive }) => ({
-                color: isActive ? 'var(--accent)' : 'var(--ink)',
-              })}
+          <nav aria-label="Mobile" className="flex flex-col gap-2">
+            {NAV_ROUTES.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className="font-display rounded-[6px] border-b py-3.5 text-xl font-semibold transition-colors"
+                style={({ isActive }) => ({
+                  borderColor: 'var(--line)',
+                  color: isActive ? 'var(--cyan)' : 'var(--text)',
+                })}
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className="space-y-3">
+            <a
+              href={PROFILE.cvUrl}
+              download="Md_Nurul_Alam_CV.pdf"
+              className="btn-primary w-full"
             >
-              <span className="text-sm" style={{ color: 'var(--amber)' }}>
-                {item.port}
-              </span>
-              {item.label}
-            </NavLink>
-          ))}
-          <button
-            type="button"
-            onClick={() => {
-              setMenuOpen(false);
-              onOpenPalette();
-            }}
-            className="btn-surface font-mono-ui mt-2 inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs"
-          >
-            <Command size={14} /> Quick Jump
-          </button>
+              <Download size={16} /> Download CV (PDF)
+            </a>
+            <div className="text-center text-xs" style={{ color: 'var(--text-3)' }}>
+              {PROFILE.corporateEmail} · {PROFILE.phone}
+            </div>
+          </div>
         </div>
       )}
     </>

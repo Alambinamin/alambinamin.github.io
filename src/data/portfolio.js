@@ -20,10 +20,10 @@ export const PROFILE = {
   summary:
     'B.Sc. CSE graduate serving as a Junior System Support Engineer at Data Edge Limited in Dhaka — installing, deploying, maintaining, and troubleshooting HPE Enterprise systems for corporate and banking data centers, while shipping security tools and production full-stack platforms.',
   overviewMetrics: [
-    { value: 'HPE DC', label: 'ENTERPRISE DEPLOYMENT', detail: 'Corporate & Bank Data Centers' },
-    { value: '9', label: 'ENGINEERED SYSTEMS', detail: 'ERP, NIDS, AI Agents & Web' },
-    { value: '1,000+', label: 'ALGORITHMS SOLVED', detail: 'Codeforces · LeetCode · AtCoder' },
-    { value: 'Aug 2026', label: 'B.SC. CSE GRADUATE', detail: 'IIUC · Security & Full-Stack' },
+    { value: 'HPE DC', label: 'Enterprise Systems', detail: 'Corporate & Bank Data Centers' },
+    { value: '9', label: 'Engineered Projects', detail: 'ERP, Security, AI & Web' },
+    { value: '1,000+', label: 'Problems Solved', detail: 'Codeforces, LeetCode & AtCoder' },
+    { value: 'Aug 2026', label: 'B.Sc. in CSE', detail: 'IIUC Graduate' },
   ],
   corePillars: [
     {
@@ -72,56 +72,6 @@ export const PROFILE = {
     { label: 'Codeforces', url: 'https://codeforces.com/profile/Alambinamin' },
     { label: 'Kaggle', url: 'https://www.kaggle.com/alambinamin' },
   ],
-};
-
-export const TERMINAL_VIEWS = {
-  whoami: {
-    cmd: 'whoami --verbose',
-    lines: [
-      { kind: 'open', text: 'Md. Nurul Alam (reaz)' },
-      { kind: 'dim', text: 'Role     : Junior System Support Engineer @ Data Edge Limited' },
-      { kind: 'dim', text: 'Mission  : HPE Enterprise deployment & support for corporate & bank DCs' },
-      { kind: 'dim', text: 'Offices  : Baridhara Corporate Office · Motijheel Workstation (Dhaka)' },
-      { kind: 'dim', text: 'Degree   : B.Sc. in CSE, IIUC (Graduated August 2026)' },
-      { kind: 'head', text: 'ROUTE     MODULE              DESCRIPTION' },
-      { kind: 'open', text: '/experience   career-dossier  Data Edge Ltd, PC Tech, IIUC, Certs', to: '/experience' },
-      { kind: 'open', text: '/projects     case-studies    9 deep-dives incl. Mipro ERP & NIDS', to: '/projects' },
-      { kind: 'open', text: '/skills       systems-lab     Enterprise HW, SecOps, Full-Stack & CP', to: '/skills' },
-    ],
-  },
-  'hpe-ops': {
-    cmd: 'systemctl status data-edge-ops.service',
-    lines: [
-      { kind: 'open', text: '● data-edge-ops.service — HPE Enterprise Systems Support' },
-      { kind: 'dim', text: '  Employer : Data Edge Limited (11/2026 – Present)' },
-      { kind: 'dim', text: '  Clients  : Corporate Enterprises & Banking Data Centers' },
-      { kind: 'head', text: 'OPERATIONAL WORKFLOW:' },
-      { kind: 'open', text: '  [1] Install   -> Rack, hardware & HPE Enterprise system setup' },
-      { kind: 'open', text: '  [2] Deploy    -> OS, firmware, network & production cutover' },
-      { kind: 'open', text: '  [3] Maintain  -> Health checks, preventive diagnostics & logs' },
-      { kind: 'open', text: '  [4] Support   -> Rapid fault isolation & L1/L2 escalation' },
-    ],
-  },
-  'security-lab': {
-    cmd: 'cat /etc/nids/pipeline.conf',
-    lines: [
-      { kind: 'head', text: 'FLAGSHIP SECURITY & ERP TELEMETRY' },
-      { kind: 'open', text: '  NIDS      : Scapy packet capture -> ML classifier -> Ubuntu UI' },
-      { kind: 'open', text: '  Mipro ERP : React 19 + Express + Drizzle ORM + PostgreSQL' },
-      { kind: 'open', text: '  Spam NLP  : TensorFlow BiLSTM(64/32) -> 98.93% test accuracy' },
-      { kind: 'open', text: '  AI Agents : Gemini ADK planner + SerpApi/Trading/Weather tools' },
-    ],
-  },
-  stack: {
-    cmd: 'nmap -sV --script=capabilities localhost',
-    lines: [
-      { kind: 'head', text: 'LAYER          PRIMARY TOOLS' },
-      { kind: 'open', text: 'Enterprise/DC  HPE Enterprise, Ubuntu Linux, VMware, VirtualBox' },
-      { kind: 'open', text: 'Security       Wireshark, Nmap, Burp Suite, Metasploit, Kali, Scapy' },
-      { kind: 'open', text: 'Full-Stack     TypeScript, React 19, Next.js, Express, Drizzle, Supabase' },
-      { kind: 'open', text: 'AI & Data      Gemini ADK, TensorFlow, Scikit-learn, Power BI, n8n' },
-    ],
-  },
 };
 
 export const EXPERIENCE = [

@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
-import NetworkBackground from './components/NetworkBackground';
 import Navbar from './components/Navbar';
 import CommandPalette from './components/CommandPalette';
 import SiteFooter from './components/SiteFooter';
@@ -49,26 +48,11 @@ function RouteObserver() {
 }
 
 export default function App() {
-  const [theme, setTheme] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('theme') || 'dark';
-    }
-    return 'dark';
-  });
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [showTop, setShowTop] = useState(false);
 
-  useLayoutEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem('theme', theme);
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'light' ? '#F5F7FA' : '#07090E');
-    }
-  }, [theme]);
-
   useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 460);
+    const onScroll = () => setShowTop(window.scrollY > 520);
     const onKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -83,18 +67,11 @@ export default function App() {
     };
   }, []);
 
-  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-
   return (
     <BrowserRouter>
       <RouteObserver />
       <div className="relative flex min-h-screen flex-col overflow-x-clip">
-        <NetworkBackground theme={theme} />
-        <Navbar
-          theme={theme}
-          onToggleTheme={toggleTheme}
-          onOpenPalette={() => setPaletteOpen(true)}
-        />
+        <Navbar />
         <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
 
         <main className="relative z-10 flex-1">
@@ -116,7 +93,12 @@ export default function App() {
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label="Back to top"
-            className="btn-surface fixed right-6 bottom-6 z-40 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full shadow-lg"
+            className="fixed right-6 bottom-6 z-40 flex h-11 w-11 cursor-pointer items-center justify-center rounded-[4px] border shadow-lg transition-colors hover:border-[#00c6ff] hover:text-[#00c6ff]"
+            style={{
+              backgroundColor: 'var(--bg-2)',
+              borderColor: 'var(--line-2)',
+              color: 'var(--text)',
+            }}
           >
             <ArrowUp size={18} />
           </button>
